@@ -25,6 +25,24 @@ Coloring catch networks
 10,C2:color=red
 </switchpanel>
 ```
+## Coloring labels
+
+![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_12.png)
+
+### Example code :
+
+```
+<switchpanel>
+==text
+Coloring labels
+==line
+1,A1:labelBgColor=#FF6164
+2,B1:labelTxtColor=#FF61ED
+3,C1:labelBgColor=#9361FF,labelTxtColor=#61FF88
+4,D1:labelBgColor=red
+5,E1:labelBgColor=black,labelTxtColor=white
+</switchpanel>
+```
 
 ## All types cases
 
@@ -160,8 +178,13 @@ From Green It Solution
 <switchpanel
     logo="URL OF LOGO"
     logoLink="URL OF LINK"
+    labelBgColor="#fff"
+    labelTxtColor="#000"
+    target="_blank"
     showEars=true / false
     case="rj45" (case a default)
+    group="0"
+    groupSeparatorWidth="18"
     color="#ccc" (case color default)
     elementWidth="36"
     elementHeight="45"
@@ -179,11 +202,15 @@ From Green It Solution
     screwColor="#fff"
     switchColor="#808080" (backgroud color default)
     >
- 
-==line:number=(number of cases),color=(backgroud color),case=(type of case)
-1,label,title:color=(backgroud color),text=(text of popup message),link=(url of link),case=(type of case)
+
+==line:number=(number of cases),color=(backgroud color),case=(type of case),labelLeft=(label left),labelRight=(label right),colorLabelLeft=(color of label left),colorLabelRight=(color of label right)
+1,label,title:color=(backgroud color),text=(text of popup message),link=(url of link),case=(type of case),target=(type of link target),labelBgColor=(background color of the case label),labelTxtColor=(text color of the case label)
 
 ==text:bgColor=(backgroud color),color=(text color),size=(text size),brColor=(border color),brRadius=(border radius)
 
 ==heightBar:heigth=(height bar)
+
+# this is a comment
+
+</switchpanel>
 ```
