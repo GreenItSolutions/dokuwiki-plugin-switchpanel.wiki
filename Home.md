@@ -2,7 +2,7 @@
 
 ![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_1.png)
 
-## Coloring catch networks
+## Coloring networks
 
 ![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_2.png)
 
@@ -11,9 +11,9 @@
 ```
 <switchpanel>
 ==text
-Coloring catch networks
+Coloring networks
 ==line
-1,A1:color=#FF6164
+1,Aa:color=#FF6164
 2,B1:color=#FF61ED
 3,C1:color=#9361FF
 4,D1:color=#6176FF
@@ -25,6 +25,8 @@ Coloring catch networks
 10,C2:color=red
 </switchpanel>
 ```
+
+
 ## Coloring labels
 
 ![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_12.png)
@@ -44,6 +46,46 @@ Coloring labels
 </switchpanel>
 ```
 
+## Coloured RJ45 LEDs
+
+![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_13.png)
+
+### Example code :
+
+```
+<switchpanel>
+==text
+Link Speed &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&nbsp;&nbsp; POE Payload
+==line:number=9
+1,OFF
+2,10M:leftLedColor=red
+3,100M:leftLedColor=yellow
+4,1G:leftLedColor=lime
+5,10G:leftLedColor=blue
+6:case=none
+7,OFF
+8,24V:leftLedColor="#666666",rightLedColor=orange
+9,48V:leftLedColor="#666666",rightLedColor=lime
+</switchpanel>
+```
+
+### Exemple usage :
+
+the leftLedColor is:
+
+* OFF : “#666666”(default if no value)
+* 10M : red
+* 100M : yellow
+* 1G : lime
+* 10G : blue
+
+And the rightLedColor is :
+
+* OFF : no POE (default if no value)
+* 24V : orange
+* 48V : lime
+
+
 ## All types cases
 
 ![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_3.png)
@@ -56,11 +98,12 @@ Coloring labels
 All types cases
 ==line
 1,rj45:case=rj45
-2,of,of:case=of
-3,2of,2of:case=2of
-4,none:case=none
-5,serial:case=serial
-6,close:case=close
+2,of:case=of
+3,2of:case=2of
+4,gbic:case=gbic
+5,none:case=none
+6,serial:case=serial
+7,close:case=close
 </switchpanel>
 ```
 
@@ -76,7 +119,8 @@ All types cases
 No ears display
 ==line:number=8
 2,of,of:case=of
-==line
+==line:number=8
+2,foo,bar
 </switchpanel>
 ```
 
@@ -113,13 +157,18 @@ Height separator
 ==text
 Popup message information and link
 ==line:number=8
+1,1:text="Hello World",link="https://greenitsolutions.fr/",textlink="GreenITSolutions website"
+8,8:text="<b>From:</b> Office Level, Netgear switch port 1<br><b>To:</b> HP switch port 18<br><b>Speed:</b> 10G <hr> Additional information",link="https://greenitsolutions.fr/",textlink="Documentation"
 ==line
-1,AA
-5,FO:case=fo,color="#80cc28",text="Green It Solutions",link="http://www.greenitsolutions.fr/"
+==line
 ==line
 ==line
 </switchpanel>
 ```
+
+You can use HTML tags in the text field for layout :
+
+![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_14.png)
 
 ## Text bar information
 
@@ -132,8 +181,8 @@ Popup message information and link
 ==text
 Text bar information
 ==line:number=8
-==text:bgColor=#80cc28,color=#fff,size=20,brColor=#1D611F,brRadius=2
-From Green It Solution
+==text:bgColor=#80cc28,color=#fff,size=16,brColor=#1D611F,brRadius=2
+By Green IT Solutions
 ==line
 </switchpanel>
 ```
@@ -162,13 +211,47 @@ Screw style
 ### Example code :
 
 ```
-<switchpanel>
+<switchpanel logo=none>
 ==text
-Text bar information
+Hide logo
 ==line:number=8
-==text:bgColor=#80cc28,color=#fff,size=20,brColor=#1D611F,brRadius=2
-From Green It Solution
 ==line
+</switchpanel>
+```
+
+## Group ports
+
+![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_10.png)
+
+### Example code :
+
+```
+<switchpanel group="6">
+==line:number=12
+1,PC1
+2,PC2
+3,PC3
+6,??
+==line
+1,AB
+</switchpanel>
+```
+
+## Label line
+
+![](https://raw.github.com/GreenItSolutions/assets/master/dokuwiki/switchpanel/switchpanel_11.png)
+
+### Example code :
+
+```
+<switchpanel group="6">
+==line:number=12,labelLeft=01,labelRight=A1,colorLabelRight=#FF6164
+1,PC1
+2,PC2
+3,PC3
+6,??
+==line:labelLeft=02
+1,AB
 </switchpanel>
 ```
 
@@ -180,6 +263,8 @@ From Green It Solution
     logoLink="URL OF LINK"
     labelBgColor="#fff"
     labelTxtColor="#000"
+    leftLedColor="#00ff00"
+    rightLedColor="#666666"
     target="_blank"
     showEars=true / false
     case="rj45" (case a default)
@@ -203,12 +288,13 @@ From Green It Solution
     switchColor="#808080" (backgroud color default)
     >
 
-==line:number=(number of cases),color=(backgroud color),case=(type of case),labelLeft=(label left),labelRight=(label right),colorLabelLeft=(color of label left),colorLabelRight=(color of label right)
-1,label,title:color=(backgroud color),text=(text of popup message),link=(url of link),case=(type of case),target=(type of link target),labelBgColor=(background color of the case label),labelTxtColor=(text color of the case label)
+==line:number=(number of cases),color=(backgroud color of the line case),case=(type of the line case),labelLeft=(label left of the line),labelRight=(label right of the line),colorLabelLeft=(color of label left),colorLabelRight=(color of label right),labelBgColor=(background color of the case label),labelTxtColor=text color of the case label),leftLedColor=(color of the left LED),rightLedColor(color of the right LED)
 
 ==text:bgColor=(backgroud color),color=(text color),size=(text size),brColor=(border color),brRadius=(border radius)
 
 ==heightBar:heigth=(height bar)
+
+1,label,title:color=(backgroud color),text=(text of popup message),link=(url of link),case=(type of case),target=(type of link target),labelBgColor=(background color of the case label),labelTxtColor=text color of the case label),leftLedColor=(color of the left LED),rightLedColor(color of the right LED)
 
 # this is a comment
 
